@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All — Mysuru Vasthra | Sarees, Kurtis & Ethnic Wear in Mysuru</title>
+<meta name="description" content="Browse sarees, kurtis and ethnic wear from Mysuru Vasthra. Filter by category, size, colour and price, then order directly on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="announce">Now browsing online, order made simple &mdash; Chat with us anytime on <a href="https://wa.me/918310959724" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo">Mysuru Vasthra<span>Women's Fashion · Mysuru</span></a>
+    <nav class="nav-main">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="shop.html#collections">Collections</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <button class="icon-btn" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4 2H1"/><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg><span class="cart-count" style="display:none">0</span></button>
+      <a href="https://wa.me/918310959724" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm whatsapp-nav-btn">Order Now</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="eyebrow"><span></span>Shop</div>
+    <h1>The Full Collection</h1>
+    <p style="max-width:520px; margin:14px auto 0;">Sarees, kurtis and ethnic wear, curated from our Mysuru store.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:20px;">
+  <div class="container shop-layout">
+    <!-- Filters -->
+    <aside class="filter-panel" id="filterPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Filters</h3>
+        <button class="icon-btn" id="closeFilters" style="display:none;" aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div id="categoryFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Size</h4>
+        <div class="filter-option" style="flex-wrap:wrap; gap:8px; display:flex;" id="sizeFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Colour</h4>
+        <div class="swatch-row" id="colorFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Price up to <span id="priceLabel">₹15,000</span></h4>
+        <input type="range" min="500" max="15000" step="500" value="15000" class="price-range" id="priceRange">
+      </div>
+      <div class="filter-group">
+        <h4>Availability</h4>
+        <label class="filter-option"><input type="checkbox" id="inStockOnly"> In stock only</label>
+      </div>
+      <button class="btn btn-outline btn-block" id="clearFilters">Clear All</button>
+    </aside>
+
+    <!-- Products -->
+    <div>
+      <div class="toolbar">
+        <button class="btn btn-outline btn-sm mobile-filter-btn" id="openFilters">Filters</button>
+        <span class="result-count" id="resultCount"></span>
+        <select class="sort-select" id="sortSelect">
+          <option value="featured">Sort: Featured</option>
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>No products match your filters</h3>
+        <p>Try clearing a filter or searching for something else.</p>
+        <button class="btn btn-outline" id="emptyClearBtn">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Mysuru Vasthra<span>Women's Fashion · Mysuru</span></a>
+      <p>A women's clothing store in JP Nagar, Mysuru offering sarees, kurtis and ethnic wear &mdash; browse online, order on WhatsApp.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/918310959724" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="color:#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.3-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.8s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.6.7 2 .8 2.1.1.1.1.3 0 .5-.1.1-.2.3-.3.4-.1.2-.3.4-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1.2-.1.7-.7.9-1 .2-.2.4-.2.6-.1.3.1 1.7.8 2 .9.3.1.5.2.6.3s.1.7-.1 1.4z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <a href="shop.html">All Products</a>
+      <a href="shop.html?category=sarees">Sarees</a>
+      <a href="shop.html?category=kurtis">Kurtis &amp; Sets</a>
+      <a href="shop.html?category=ethnic">Ethnic Wear</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Visit the Store</h5>
+      <p style="padding:0;">499, 30th Cross, 1st Stage,<br>D Block, JP Nagar, Mysuru,<br>Karnataka 570031</p>
+      <p style="padding:6px 0 0;">10:30 AM &ndash; 9:00 PM, all days</p>
+      <p style="padding:6px 0 0;">+91 83109 59724</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="year"></span> Mysuru Vasthra. All rights reserved.</span>
+    <span>Shipping &amp; Returns &middot; Privacy Policy &middot; Terms</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/918310959724" target="_blank" rel="noopener" class="float-whatsapp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.3-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.8s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.6.7 2 .8 2.1.1.1.1.3 0 .5-.1.1-.2.3-.3.4-.1.2-.3.4-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1.2-.1.7-.7.9-1 .2-.2.4-.2.6-.1.3.1 1.7.8 2 .9.3.1.5.2.6.3s.1.7-.1 1.4z"/></svg></a>
+
+<nav class="mobile-tabbar">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="shop.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>Shop</a>
+  <a href="#" data-open-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</a>
+  <a href="#" data-open-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>Bag</a>
+</nav>
+
+<div class="scrim" id="cartScrim"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>Your Bag</h3><button class="icon-btn" id="closeCart" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<div class="search-bar-full" id="searchOverlay">
+  <div class="search-panel">
+    <button class="search-close" id="closeSearch" aria-label="Close search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <input type="text" id="searchInput" placeholder="Search sarees, kurtis, ethnic wear…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="qv-modal" id="quickViewModal">
+  <div class="scrim show" id="qvScrim"></div>
+  <div class="qv-card">
+    <button class="qv-close" id="qvClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div id="qvBody" style="display:contents;"></div>
+  </div>
+</div>
+
+<div class="scrim" id="menuScrim"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <span class="logo" style="font-size:1.2rem;">Menu</span>
+    <button class="icon-btn" id="closeMenu" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="shop.html#collections">Collections</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="https://wa.me/918310959724" target="_blank" rel="noopener" class="btn btn-whatsapp">Order on WhatsApp</a>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span></span></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function renderProductCard(p){
+  const cat = getCategoryById(p.category);
+  return `
+  <div class="product-card reveal in">
+    <div class="product-media tone-${p.tone}">
+      ${p.availability === 'out-of-stock' ? '<span class="badge">Sold Out</span>' : (p.newArrival ? '<span class="badge new">New</span>' : (p.salePrice ? '<span class="badge sale">Sale</span>' : ''))}
+      <button class="wishlist" data-id="${p.id}" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg></button>
+      <div style="color:rgba(255,255,255,.9)">${productMediaSVG(p.icon, 64)}</div>
+      <button class="quick-view-btn" data-id="${p.id}">Quick View</button>
+    </div>
+    <div class="product-info">
+      <div class="product-cat">${cat ? cat.name : p.category}</div>
+      <h3 class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+      <div class="price-row">
+        <span class="price ${p.salePrice ? 'sale':''}">${fmtPrice(p.salePrice || p.price)}</span>
+        ${p.salePrice ? `<span class="price-strike">${fmtPrice(p.price)}</span>` : ""}
+      </div>
+      <button class="add-cart-mini" data-id="${p.id}" ${p.availability === 'out-of-stock' ? 'disabled' : ''}>${p.availability === 'out-of-stock' ? 'Sold Out' : 'Add to Cart'}</button>
+    </div>
+  </div>`;
+}
+
+const state = {
+  categories: [],
+  sizes: [],
+  colors: [],
+  maxPrice: 15000,
+  inStockOnly: false,
+  sort: "featured",
+};
+
+// Read category from URL on load
+const params = new URLSearchParams(location.search);
+if(params.get("category")) state.categories.push(params.get("category"));
+
+function buildFilterUI(){
+  const catWrap = document.getElementById("categoryFilters");
+  catWrap.innerHTML = CATEGORIES.map(c => `
+    <label class="filter-option">
+      <input type="checkbox" value="${c.id}" class="cat-check" ${state.categories.includes(c.id) ? "checked" : ""}>
+      ${c.name}
+    </label>`).join("");
+  catWrap.querySelectorAll(".cat-check").forEach(cb => cb.addEventListener("change", (e) => {
+    if(e.target.checked) state.categories.push(e.target.value);
+    else state.categories = state.categories.filter(c => c !== e.target.value);
+    renderProducts();
+  }));
+
+  const allSizes = [...new Set(PRODUCTS.flatMap(p => p.sizes))];
+  const sizeWrap = document.getElementById("sizeFilters");
+  sizeWrap.innerHTML = allSizes.map(s => `<div class="size-chip" data-size="${s}" style="cursor:pointer;">${s}</div>`).join("");
+  sizeWrap.querySelectorAll(".size-chip").forEach(chip => chip.addEventListener("click", () => {
+    chip.classList.toggle("selected");
+    const s = chip.dataset.size;
+    if(state.sizes.includes(s)) state.sizes = state.sizes.filter(x => x !== s);
+    else state.sizes.push(s);
+    renderProducts();
+  }));
+
+  const allColors = [...new Set(PRODUCTS.flatMap(p => p.colors))];
+  const colorWrap = document.getElementById("colorFilters");
+  colorWrap.innerHTML = allColors.map(c => `<div class="swatch" data-color="${c}" style="background:${c}"></div>`).join("");
+  colorWrap.querySelectorAll(".swatch").forEach(sw => sw.addEventListener("click", () => {
+    sw.classList.toggle("selected");
+    const c = sw.dataset.color;
+    if(state.colors.includes(c)) state.colors = state.colors.filter(x => x !== c);
+    else state.colors.push(c);
+    renderProducts();
+  }));
+
+  document.getElementById("priceRange").addEventListener("input", (e) => {
+    state.maxPrice = Number(e.target.value);
+    document.getElementById("priceLabel").textContent = fmtPrice(state.maxPrice);
+    renderProducts();
+  });
+
+  document.getElementById("inStockOnly").addEventListener("change", (e) => {
+    state.inStockOnly = e.target.checked;
+    renderProducts();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("clearFilters").addEventListener("click", clearAllFilters);
+  document.getElementById("emptyClearBtn").addEventListener("click", clearAllFilters);
+
+  document.getElementById("openFilters").addEventListener("click", () => {
+    document.getElementById("filterPanel").classList.add("open");
+    document.getElementById("closeFilters").style.display = "inline-flex";
+  });
+  document.getElementById("closeFilters").addEventListener("click", () => {
+    document.getElementById("filterPanel").classList.remove("open");
+  });
+}
+
+function clearAllFilters(){
+  state.categories = []; state.sizes = []; state.colors = [];
+  state.maxPrice = 15000; state.inStockOnly = false; state.sort = "featured";
+  document.getElementById("priceRange").value = 15000;
+  document.getElementById("priceLabel").textContent = fmtPrice(15000);
+  document.getElementById("inStockOnly").checked = false;
+  document.getElementById("sortSelect").value = "featured";
+  buildFilterUI();
+  renderProducts();
+}
+
+function renderProducts(){
+  let list = PRODUCTS.filter(p => {
+    if(state.categories.length && !state.categories.includes(p.category)) return false;
+    if(state.sizes.length && !p.sizes.some(s => state.sizes.includes(s))) return false;
+    if(state.colors.length && !p.colors.some(c => state.colors.includes(c))) return false;
+    if((p.salePrice || p.price) > state.maxPrice) return false;
+    if(state.inStockOnly && p.availability !== "in-stock") return false;
+    return true;
+  });
+
+  if(state.sort === "price-asc") list.sort((a,b) => (a.salePrice||a.price) - (b.salePrice||b.price));
+  else if(state.sort === "price-desc") list.sort((a,b) => (b.salePrice||b.price) - (a.salePrice||a.price));
+  else if(state.sort === "newest") list.sort((a,b) => (b.newArrival?1:0) - (a.newArrival?1:0));
+  else list.sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+
+  const grid = document.getElementById("productsGrid");
+  const empty = document.getElementById("emptyState");
+  document.getElementById("resultCount").textContent = `${list.length} product${list.length !== 1 ? "s" : ""}`;
+
+  if(list.length === 0){
+    grid.style.display = "none"; empty.style.display = "block";
+  } else {
+    grid.style.display = "grid"; empty.style.display = "none";
+    grid.innerHTML = list.map(renderProductCard).join("");
+  }
+}
+
+buildFilterUI();
+renderProducts();
+</script>
+</body>
+</html>

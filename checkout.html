@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Mysuru Vasthra</title>
+<meta name="description" content="Complete your order at Mysuru Vasthra. No online payment required — we confirm every order through WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo">Mysuru Vasthra<span>Women's Fashion · Mysuru</span></a>
+    <nav class="nav-main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4 2H1"/><circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg><span class="cart-count" style="display:none">0</span></button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero" style="padding-bottom:0;">
+  <div class="container">
+    <div class="eyebrow"><span></span>Checkout</div>
+    <h1>Complete Your Order</h1>
+  </div>
+</div>
+
+<section class="section" id="checkoutSection">
+  <div class="container checkout-layout" id="checkoutLayout">
+    <!-- injected -->
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border-top:none;">
+    <span>&copy; <span id="year"></span> Mysuru Vasthra. All rights reserved.</span>
+    <span>499, 30th Cross, JP Nagar, Mysuru &middot; +91 83109 59724</span>
+  </div>
+</footer>
+
+<div class="scrim" id="cartScrim"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>Your Bag</h3><button class="icon-btn" id="closeCart" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<div class="scrim" id="menuScrim"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <span class="logo" style="font-size:1.2rem;">Menu</span>
+    <button class="icon-btn" id="closeMenu" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="https://wa.me/918310959724" target="_blank" rel="noopener" class="btn btn-whatsapp">Order on WhatsApp</a>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span></span></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function renderCheckout(){
+  const cart = getCart();
+  const layout = document.getElementById("checkoutLayout");
+
+  if(cart.length === 0){
+    layout.style.gridTemplateColumns = "1fr";
+    layout.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h3>Your bag is empty</h3>
+        <p>Add something from the shop before checking out.</p>
+        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+      </div>`;
+    return;
+  }
+
+  const subtotal = cartSubtotal();
+  const delivery = (SITE_CONFIG.freeDeliveryThreshold && subtotal >= SITE_CONFIG.freeDeliveryThreshold) ? 0 : SITE_CONFIG.deliveryCharge;
+  const total = subtotal + delivery;
+
+  layout.innerHTML = `
+    <div>
+      <h3 style="margin-bottom:26px;">Delivery Details</h3>
+      <form id="checkoutForm" novalidate>
+        <div class="form-group" data-field="name">
+          <label for="cName">Full Name *</label>
+          <input type="text" id="cName" name="name" placeholder="e.g. Priya Rao">
+          <div class="field-error">Please enter your full name.</div>
+        </div>
+        <div class="form-group" data-field="phone">
+          <label for="cPhone">Mobile Number *</label>
+          <input type="tel" id="cPhone" name="phone" placeholder="e.g. 98765 43210">
+          <div class="field-error">Please enter a valid 10-digit mobile number.</div>
+        </div>
+        <div class="form-group" data-field="address">
+          <label for="cAddress">Delivery Address *</label>
+          <textarea id="cAddress" name="address" rows="3" placeholder="House/Flat No., Street, Landmark"></textarea>
+          <div class="field-error">Please enter your delivery address.</div>
+        </div>
+        <div class="form-row2">
+          <div class="form-group" data-field="city">
+            <label for="cCity">City *</label>
+            <input type="text" id="cCity" name="city" value="Mysuru">
+            <div class="field-error">Please enter your city.</div>
+          </div>
+          <div class="form-group" data-field="pincode">
+            <label for="cPincode">Pincode *</label>
+            <input type="text" id="cPincode" name="pincode" placeholder="570031">
+            <div class="field-error">Please enter a valid 6-digit pincode.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cNotes">Order Notes (optional)</label>
+          <textarea id="cNotes" name="notes" rows="2" placeholder="Any preferences or delivery instructions"></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp btn-block" id="placeOrderBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.3-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.8s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4-.1.6.4.2.6.7 2 .8 2.1.1.1.1.3 0 .5-.1.1-.2.3-.3.4-.1.2-.3.4-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1.2-.1.7-.7.9-1 .2-.2.4-.2.6-.1.3.1 1.7.8 2 .9.3.1.5.2.6.3s.1.7-.1 1.4z"/></svg>
+          Place Order on WhatsApp
+        </button>
+        <p class="checkout-note">No online payment required. We'll confirm your order details and delivery through WhatsApp.</p>
+      </form>
+    </div>
+    <div class="order-summary">
+      <h3 style="margin-bottom:18px;">Order Summary</h3>
+      <div id="summaryItems">
+        ${cart.map(item => `
+          <div class="summary-item">
+            <div class="thumb tone-${item.tone}" style="display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85)">${productMediaSVG(item.icon, 24)}</div>
+            <div style="flex:1;">
+              <h5>${item.name}</h5>
+              <div class="meta">${item.size ? "Size: "+item.size+" · " : ""}Qty: ${item.qty}</div>
+            </div>
+            <div class="item-price">${fmtPrice(item.price * item.qty)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="summary-line"><span>Subtotal</span><span>${fmtPrice(subtotal)}</span></div>
+      <div class="summary-line"><span>Delivery</span><span>${delivery === 0 ? "Free" : fmtPrice(delivery)}</span></div>
+      <div class="summary-line total"><span>Total</span><span>${fmtPrice(total)}</span></div>
+    </div>
+  `;
+
+  document.getElementById("checkoutForm").addEventListener("submit", handleSubmit);
+}
+
+function validateField(id, testFn){
+  const input = document.getElementById(id);
+  const group = input.closest(".form-group");
+  const valid = testFn(input.value.trim());
+  group.classList.toggle("invalid", !valid);
+  return valid;
+}
+
+function handleSubmit(e){
+  e.preventDefault();
+  const validName = validateField("cName", v => v.length >= 2);
+  const validPhone = validateField("cPhone", v => /^[6-9]\d{9}$/.test(v.replace(/\D/g,"").slice(-10)) );
+  const validAddress = validateField("cAddress", v => v.length >= 6);
+  const validCity = validateField("cCity", v => v.length >= 2);
+  const validPincode = validateField("cPincode", v => /^\d{6}$/.test(v));
+
+  if(!(validName && validPhone && validAddress && validCity && validPincode)){
+    document.querySelector(".form-group.invalid input, .form-group.invalid textarea")?.focus();
+    return;
+  }
+
+  const customer = {
+    name: document.getElementById("cName").value.trim(),
+    phone: document.getElementById("cPhone").value.trim(),
+    address: document.getElementById("cAddress").value.trim(),
+    city: document.getElementById("cCity").value.trim(),
+    pincode: document.getElementById("cPincode").value.trim(),
+    notes: document.getElementById("cNotes").value.trim(),
+  };
+
+  sendOrderToWhatsApp(customer);
+}
+
+renderCheckout();
+</script>
+</body>
+</html>
